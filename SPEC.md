@@ -1,4 +1,4 @@
-# Quit-nicotine app: full spec and plan to $10k a month
+# Niksy (quit-nicotine app): full spec and plan to $10k a month
 
 *Version 2 · Dec 21, 2026 · joydeep*
 
@@ -28,7 +28,7 @@ This is the build-ready version of the idea in the earlier app plan doc. Part 1 
 - **Audience:** adults 18 to 35 in rich countries who vape or use nicotine pouches (Zyn and similar), and smokers who want a modern app. The store listing and ads target 18+ only.
 - **Promise:** "Quit vaping and pouches without shame. See the money you save, get through cravings, and stay quit."
 - **Tone:** calm, warm, a little funny, never preachy. A slip is part of quitting, not a failure.
-- **Working names to check:** Unvape, Clearday, Puffless. Not yet checked on either store or for trademarks, so search before you pick.
+- **Name:** the app is **Niksy** and the buddy is **Nimbi**. Before launch, check that both are free on the Play Store and App Store, in trademark databases (USPTO and IP India, software and health classes), and as domains and social handles.
 
 ---
 
@@ -179,7 +179,7 @@ Art, not code, is the slowest part of this app, and Claude Code can't model 3D a
 - A small clay cloud creature lives on the home screen. On quit day it looks smoggy and tired. As nicotine-free days add up, it gets fluffier, brighter and happier.
 - It reacts to everything: it cheers at check-ins, gets nervous when a craving starts, and calms down as you breathe together.
 - After a slip it just gets a little cloudy for a day. It never dies, cries or blames you.
-- Give it a name people can say out loud, and let users rename it.
+- Its default name is **Nimbi** (from *nimbus*, a cloud). Users can rename it.
 - Later (v1.2+): it lives on a floating sky island that fills with plants, flowers and small creatures, and it grows through stages at 1 day, 3 days, 1 week, 2 weeks, 1 month, 3 months, 6 months and 1 year.
 
 ### Game features and when they ship
@@ -274,7 +274,7 @@ Give Claude Code one milestone at a time, test it on a real Android phone, then 
 3. App content forms: privacy policy link (a one-page site is enough), Data safety (no data leaves the phone except the analytics and purchase data listed above), target audience 18+, content rating, no ads, and the Health apps declaration ("addiction recovery" sits under Mental and Behavioral Health).
 4. Store rules: Google's policy bans apps that sell or promote nicotine. A quit app that does neither should be fine, but never show vapes or pouches in a way that looks like promotion.
 5. Closed test with at least 12 testers opted in for 14 days in a row, then apply for production. Ask testers to actually use the app, because Google checks.
-6. Store listing: a clear title such as "[Name]: Quit Vaping & Zyn", a short description with the main keywords, 8 screenshots showing the plan screen, money saved, craving button, buddy and widget, and a feature graphic.
+6. Store listing: the title "Niksy: Quit Vaping & Nicotine" (keep "Zyn" out of the title, since it is a registered trademark, and use "quit Zyn" in the description instead), a short description with the main keywords, 8 screenshots showing the plan screen, money saved, craving button, buddy and widget, and a feature graphic.
 
 ### iOS — [Decision: moved earlier]
 Many 18–35 viewers in the US and UK use iPhones. If the videos only point to Google Play, much of the traffic you pay creators for can't install the app. So:

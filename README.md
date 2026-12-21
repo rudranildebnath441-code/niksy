@@ -1,4 +1,6 @@
-# Quit Nicotine (working name)
+# Niksy
+
+Quit vaping, pouches and cigarettes with Nimbi, a little cloud buddy who gets fluffier as you stay nicotine-free.
 
 Expo + TypeScript app for quitting vaping, pouches and cigarettes. The full product spec is in [SPEC.md](SPEC.md).
 
