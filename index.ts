@@ -1,5 +1,7 @@
-// App entry. On web, Skia's WebAssembly (CanvasKit) must load before any
-// module that imports Skia is evaluated, so the router is required afterwards.
+// App entry.
+// - Web: Skia's WebAssembly (CanvasKit) must load before any module that
+//   imports Skia is evaluated, so the router is required afterwards.
+// - Android: registers the home-screen widget task handler.
 import { Platform } from 'react-native';
 
 if (Platform.OS === 'web') {
@@ -9,5 +11,12 @@ if (Platform.OS === 'web') {
     require('expo-router/entry');
   });
 } else {
+  if (Platform.OS === 'android') {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { registerWidgetTaskHandler } = require('react-native-android-widget');
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { widgetTaskHandler } = require('./src/widget/widgetTask');
+    registerWidgetTaskHandler(widgetTaskHandler);
+  }
   require('expo-router/entry');
 }
