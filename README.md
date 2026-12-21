@@ -18,6 +18,12 @@ npm install
 npx expo start --web
 ```
 
+A self-contained web preview that runs from any folder (purchases unlock without payment):
+
+```bash
+node scripts/build-web-preview.js
+```
+
 Widgets, MMKV and other native modules need a development build (`npx eas-cli@latest build --profile development`), not Expo Go.
 
 ## Layout

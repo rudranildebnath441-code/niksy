@@ -7,7 +7,9 @@ import { Platform } from 'react-native';
 if (Platform.OS === 'web') {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { LoadSkiaWeb } = require('@shopify/react-native-skia/lib/module/web');
-  LoadSkiaWeb({ locateFile: (file: string) => `/${file}` }).then(() => {
+  // A hosted preview sets a <base> tag; the dev server serves from the root.
+  const base = document.querySelector('base')?.getAttribute('href') ?? '/';
+  LoadSkiaWeb({ locateFile: (file: string) => `${base}${file}` }).then(() => {
     require('expo-router/entry');
   });
 } else {
