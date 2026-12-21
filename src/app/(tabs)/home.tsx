@@ -43,8 +43,13 @@ export default function Home() {
       if (coins > 0) setToast(`+${coins} breath coins while you were away`);
       if (st.profile) {
         const pr = computeProgress(st.profile, st.slips, Date.now());
-        const fresh = pr.reached.find((m) => !st.celebrated.includes(m.id));
-        if (fresh) setTimeout(() => router.push({ pathname: '/milestone', params: { id: fresh.id } }), 500);
+        // Celebrate only the highest new milestone; earlier ones are banked quietly.
+        const fresh = pr.reached.filter((m) => !st.celebrated.includes(m.id));
+        if (fresh.length) {
+          const top = fresh[fresh.length - 1];
+          fresh.slice(0, -1).forEach((m) => st.markCelebrated(m.id));
+          setTimeout(() => router.push({ pathname: '/milestone', params: { id: top.id } }), 500);
+        }
       }
     }, []),
   );

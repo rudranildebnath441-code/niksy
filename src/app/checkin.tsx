@@ -48,8 +48,12 @@ export default function CheckInScreen() {
     setStage('done');
   };
 
+  const [shielded, setShielded] = useState(false);
+
   const saveSlip = () => {
-    s.logSlip(useShield && s.shields > 0);
+    const shield = useShield && s.shields > 0;
+    setShielded(shield);
+    s.logSlip(shield);
     s.logCheckIn({ mood: mood!, cravings: cravings!, used: true });
     setStage('done');
   };
@@ -139,10 +143,14 @@ export default function CheckInScreen() {
           <Animated.View entering={FadeInDown} style={{ gap: 16, alignItems: 'center' }}>
             <Nimbi mood={used ? 'cloudy' : 'joy'} stage={p.stage} size={170} hop={party} />
             <AppText variant="title" align="center">
-              {used ? "Tomorrow's a fresh start." : 'Checked in. +3 coins!'}
+              {used ? (shielded ? 'Streak protected.' : "Tomorrow's a fresh start.") : 'Checked in. +3 coins!'}
             </AppText>
             <AppText variant="body" muted align="center">
-              {used ? `${s.buddyName} is a little cloudy today, and still right here with you.` : `${s.buddyName} is proud of you.`}
+              {used
+                ? shielded
+                  ? `Your shield took the hit. ${s.buddyName} is a little cloudy, and your streak is safe.`
+                  : `${s.buddyName} is a little cloudy today, and still right here with you.`
+                : `${s.buddyName} is proud of you.`}
             </AppText>
             <ClayButton label="Done" size="lg" style={{ alignSelf: 'stretch' }} onPress={close} />
           </Animated.View>

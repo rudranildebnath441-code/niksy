@@ -17,6 +17,7 @@ import { GlassPanel } from '../components/GlassPanel';
 import { Icon } from '../components/Icon';
 import { IconButton } from '../components/ui';
 import { TRIGGER_OPTIONS, reasonLabel } from '../domain/options';
+import { REWARDS, comboBonus, comboCount } from '../domain/game';
 import { formatMoney } from '../domain/progress';
 import type { Craving, CravingTool, Trigger } from '../domain/types';
 import { useProgress } from '../hooks/useProgress';
@@ -41,6 +42,8 @@ export default function CravingScreen() {
   const p = useProgress();
   const buddyName = useApp((s) => s.buddyName);
   const logCraving = useApp((s) => s.logCraving);
+  const cravings = useApp((s) => s.cravings);
+  const slips = useApp((s) => s.slips);
   const [stage, setStage] = useState<Stage>('pick');
   const [tool, setTool] = useState<CravingTool>('breathe');
   const [strength, setStrength] = useState<Craving['strength'] | null>(null);
@@ -76,6 +79,11 @@ export default function CravingScreen() {
   };
 
   const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
+
+  // Coins this win will earn once saved, including any combo bonus.
+  const reward =
+    REWARDS.craving +
+    comboBonus(comboCount([...cravings, { at: new Date().toISOString(), strength: 3, trigger: 'other', tool }], slips));
 
   if (!p) return null;
 
@@ -154,7 +162,7 @@ export default function CravingScreen() {
                       You've already saved {formatMoney(p.moneySaved, p.profile.currency)}.
                     </AppText>
                     <AppText variant="body" muted>
-                      Using now would undo none of that, but it would feed the craving. You can do this.
+                      A craving lasts minutes. Your reasons last. You can do this.
                     </AppText>
                   </GlassPanel>
                 )}
@@ -176,7 +184,7 @@ export default function CravingScreen() {
               </AppText>
               <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
                 <ClayCoin size={40} />
-                <ClayCoin size={48} label="+5" />
+                <ClayCoin size={48} label={`+${reward}`} />
                 <ClayCoin size={40} />
               </View>
               <ClayButton

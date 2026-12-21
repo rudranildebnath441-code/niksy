@@ -168,7 +168,7 @@ export function Field(props: TextInputProps & { prefix?: string }) {
       <TextInput
         placeholderTextColor={theme.textMuted}
         {...rest}
-        style={[{ flex: 1, fontFamily: fonts.bold, fontSize: 20, color: theme.text, paddingVertical: 14 }, style]}
+        style={[{ flex: 1, fontFamily: fonts.bold, fontSize: 20, color: theme.text, paddingVertical: 14, outlineWidth: 0 }, style]}
       />
     </View>
   );

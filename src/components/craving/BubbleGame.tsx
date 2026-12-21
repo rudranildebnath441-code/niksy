@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, {
   Easing,
   FadeOut,
@@ -85,10 +85,14 @@ function FloatingBubble({ b, onPop, onGone }: { b: Bubble; onPop: () => void; on
   const style = useAnimatedStyle(() => ({ transform: [{ translateY: y.value }] }));
   return (
     <Animated.View entering={ZoomIn.duration(200)} exiting={FadeOut.duration(120)} style={[{ position: 'absolute', left: b.x, top: 0 }, style]}>
-      <Pressable
-        onPressIn={onPop}
+      {/* The touch responder fires the moment a finger lands, even on a moving bubble. */}
+      <View
+        onStartShouldSetResponder={() => true}
+        onResponderGrant={onPop}
         accessibilityRole="button"
         accessibilityLabel="Bubble"
+        accessibilityActions={[{ name: 'activate' }]}
+        onAccessibilityAction={onPop}
         style={{
           width: b.size,
           height: b.size,

@@ -61,7 +61,7 @@ export default function Progress() {
 
         {/* Headline numbers */}
         <View style={styles.tiles}>
-          <Tile value={formatMoney(p.moneySaved, p.profile.currency)} label="saved" />
+          <Tile value={formatMoney(p.moneySaved, p.profile.currency, { cents: false })} label="saved" />
           <Tile value={String(p.nicotineFreeDays)} label="nicotine-free days" />
           <Tile value={String(s.cravings.length)} label="cravings beaten" />
         </View>
@@ -203,7 +203,13 @@ export default function Progress() {
 function Tile({ value, label }: { value: string; label: string }) {
   return (
     <GlassPanel blur={false} readable padding={14} style={{ flex: 1 }}>
-      <AppText variant="title" numeric align="center" adjustsFontSizeToFit numberOfLines={1}>
+      <AppText
+        variant="title"
+        numeric
+        align="center"
+        numberOfLines={1}
+        style={value.length > 5 ? { fontSize: value.length > 7 ? 18 : 22, lineHeight: 30 } : undefined}
+      >
         {value}
       </AppText>
       <AppText variant="label" muted align="center">
